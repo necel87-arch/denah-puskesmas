@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<!--
+=====================================================================
+ PETUNJUK MENGUBAH DENAH (Visual Studio Code)
+=====================================================================
+ 1. Simpan berkas ini, buka di VS Code (klik kanan > Open with Code).
+ 2. Pasang ekstensi "Live Server" agar hasil langsung terlihat saat Anda
+    menekan Ctrl+S (klik kanan berkas > Open with Live Server).
+    Tanpa ekstensi, cukup klik dua kali berkas dan muat ulang browser (F5).
+ 3. Tekan Ctrl+F, cari kata KONFIGURASI. Semua yang boleh Anda ubah
+    ada di blok itu. Jangan mengedit blok DATA di paling bawah.
+
+ A. MENGGANTI NAMA RUANGAN
+    - Per nama:   NAMA:{'RUANG 4 KB':'RUANG 4 KIA/KB'}
+    - Per kode (untuk nama kembar seperti TOILET, atau ruangan tanpa nama):
+      NAMA_BY_KODE:{15:'RUANG TUNGGU'}
+    Kode ruangan juga muncul saat ruangan diketuk di denah.
+    Kalau Anda mengganti nama ruangan yang dipakai di bagian alur
+    (PINTU_MASUK, RESEPSIONIS, PENDAFTARAN, LANGSUNG, TOMBOL_CEPAT),
+    ganti juga tulisannya di sana. Tulisannya harus sama persis.
+
+ B. MENGUBAH URUTAN JALUR
+    - Aturan umum: pasien lewat RESEPSIONIS lalu PENDAFTARAN sebelum
+      ke ruangan tujuan. Ruangan yang langsung dari pintu masuk
+      ditulis di LANGSUNG:['UGD','RUANG BERSALIN'].
+    - Jalur khusus dengan urutan sendiri, misalnya:
+      JALUR_KHUSUS:[{nama:'Terduga TBC',
+        langkah:['PINTU MASUK','RESEPSIONIS','RUANG PENDAFTARAN','LABORATORIUM']}]
+      Setiap nama harus sama persis dengan nama ruangan. Jalur khusus
+      akan muncul sebagai tombol baru di atas denah.
+    - Tombol cepat diatur di TOMBOL_CEPAT: ['nama ruangan','tulisan tombol'].
+
+ E. KETERANGAN TIAP RUANGAN (tampil di daftar langkah dan saat ruangan diketuk)
+    Ubah teks di KETERANGAN:{'RUANG PENDAFTARAN':'teks baru'}.
+    Untuk ruangan kembar atau tanpa nama pakai kode: KETERANGAN_BY_KODE:{17:'teks'}.
+ F. PUTAR DENAH
+    PUTAR_180:true memutar denah 180 derajat (tulisan tetap tegak).
+    Ubah ke false untuk kembali ke orientasi asli.
+ G. RUANGAN YANG DIMASUKI LEWAT RUANGAN LAIN
+    MELALUI:{'RUANG BERSALIN':'RUANG PENERIMAAN BUMIL'} berarti tujuan Ruang
+    Bersalin dicapai lewat Ruang Penerimaan Bumil, lalu pintu dalam.
+    Tambahkan pasangan lain dengan format yang sama.
+
+ C. HAL YANG TIDAK BISA DIUBAH DI SINI
+    Bentuk dinding, letak ruangan, dan jalur (garis merah) berasal dari berkas
+    Excel. Kalau tata ruang atau koridor berubah, perbaiki Excel
+    (garis dinding dan garis merah untuk jalur antar ruang),
+    lalu buat ulang berkas ini dari Excel yang baru.
+
+ D. KALAU TAMPILAN KOSONG ATAU ERROR
+    Tekan F12 di browser, buka tab Console, lihat pesan merahnya.
+    Penyebab tersering: tanda kutip atau koma hilang di blok KONFIGURASI,
+    atau nama ruangan yang ditulis tidak sama persis.
+
+ DAFTAR KODE RUANGAN:
+   0 = RUANG FARMASI
+   1 = RUANG 1 IBU HAMIL
+   2 = RUANG 2 USG
+   3 = RUANG 3 IMUNISASI
+   4 = RUANG 4 KB
+   5 = RUANG 5 KLASTER 2 DOKTER
+   6 = RUANG 6 GIZI & KLASTER 2 PEMERIKSAAN
+   7 = RUANG 7 PEMERIKSAAN GIGI & MULUT
+   8 = TINDAKAN GIGI & MULUT
+   9 = RUANG 8 KLASTER 3 DOKTER 2
+   10 = RUANG 9 KLASTER 3 DOKTER 1
+   11 = TOILET PEREMPUAN
+   12 = (tanpa nama)
+   13 = RUANG 10 KLASTER 3 PEMERIKSAAN
+   14 = TAMAN
+   15 = (tanpa nama)
+   16 = PARKIR MOTOR
+   17 = RUANG PENDAFTARAN
+   18 = RUANG 11 MANAJEMEN SDM, KEUANGAN, DAN MUTU
+   19 = (tanpa nama)
+   20 = PARKIR MOTOR
+   21 = RUANG 12 MANAJEMEN KETATAUSAHAAN
+   22 = RESEPSIONIS
+   23 = TEMPAT BERMAIN ANAK
+   24 = WADAH BEKESAH
+   25 = RUANG 13 REKAM MEDIK
+   26 = (tanpa nama)
+   27 = MUSHOLLA
+   28 = RUANG 17 INTEGRASI (SURVEILANS, KESLING, PROMKES)
+   29 = RUANG 16 MENYUSUI
+   30 = RUANG 15 PDP
+   31 = RUANG 14 KEPALA PUSKESMAS
+   32 = TOILET LAKI-LAKI
+   33 = LABORATORIUM
+   34 = TOILET
+   35 = RUANG PASCA SALIN
+   36 = RUANG PERAWATAN LAKI-LAKI DEWASA
+   37 = RUANG PERAWATAN ANAK
+   38 = RUANG PERAWATAN PEREMPUAN DEWASA
+   39 = TOILET
+   40 = GUDANG FARMASI
+   41 = GUDANG VAKSIN
+   42 = LAUNDRY
+   43 = PENAMPUNGAN LIMBAH MEDIS
+   44 = IPAL
+   45 = RUANG BERSALIN
+   46 = RUANG PENERIMAAN BUMIL
+   47 = RUANG INFORMASI RAWAT INAP
+   48 = (tanpa nama)
+   49 = UGD
+   50 = TOILET
+   51 = RUANG STERILISASI
+   52 = PINTU MASUK
+   53 = PINTU KELUAR
+   54 = PARKIR MOBIL
+=====================================================================
+-->
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Denah Virtual Puskesmas Palaran</title>
+<style>
+:root{--bg:#fff;--fg:#12313A;--mut:#5E7379;--room:#EEF6F6;--out:#E3EEE5;--str:#8FB4B6;--wall:#3E5C63;--door:#FFC000;--acc:#0B6E70;--hotbg:#FDEBCB;--hot:#E08A00;--card:#EEF6F6;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F2329;--fg:#E6F1F1;--mut:#9DB5B8;--room:#183840;--out:#1B3A2B;--str:#2E6068;--wall:#7FA9AF;--acc:#5ED0D0;--hotbg:#4A3912;--card:#183840;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F2329;--fg:#E6F1F1;--mut:#9DB5B8;--room:#183840;--out:#1B3A2B;--str:#2E6068;--wall:#7FA9AF;--acc:#5ED0D0;--hotbg:#4A3912;--card:#183840;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+main{max-width:900px;margin:0 auto;padding:16px 14px 28px}
+h1{font-size:22px;margin:0 0 2px}.sub{color:var(--mut);margin:0 0 12px;font-size:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;align-items:center}
+button,select{min-height:44px;font:inherit;color:var(--fg)}
+.chip{padding:0 14px;border-radius:22px;border:1.5px solid var(--acc);background:transparent;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--acc);color:var(--bg);font-weight:600}
+select{flex:1;min-width:200px;padding:0 10px;border-radius:10px;border:1.5px solid var(--str);background:var(--bg)}
+label{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+#wrap{position:relative;border:1px solid var(--str);border-radius:12px;overflow:hidden}
+svg{width:100%;height:62vh;min-height:320px;display:block;touch-action:none;background:var(--bg);cursor:grab}
+.zb{position:absolute;right:8px;top:8px;display:grid;gap:6px}
+.zb button{width:44px;border-radius:10px;border:1px solid var(--str);background:var(--bg);font-size:20px;cursor:pointer}
+#wl{fill:none;stroke:var(--wall);stroke-width:.4;stroke-linecap:square}.lbl{fill:var(--fg);pointer-events:none}
+.room path,.room rect{fill:var(--room);stroke:none}.room.out path,.room.out rect{fill:var(--out)}.room.fl rect{stroke:var(--str);stroke-width:.3;stroke-dasharray:1 .7}
+.room{cursor:pointer}.room.on path,.room.on rect{fill:var(--hotbg)}
+#route{fill:none;stroke:var(--acc);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:2.4 1.8}
+@media (prefers-reduced-motion:no-preference){#route{animation:dash 1s linear infinite}@keyframes dash{to{stroke-dashoffset:-3.6}}}
+#dot{fill:#FF4D2E;stroke:#fff;stroke-width:.8}#dot2{fill:#FF4D2E;opacity:.3}.room.stop path,.room.stop rect{fill:var(--c);fill-opacity:.6;stroke:var(--c);stroke-width:.6;filter:drop-shadow(0 0 1.8px var(--c))}.room.dest path,.room.dest rect{stroke-width:1.1}@media (prefers-reduced-motion:no-preference){.room.stop path,.room.stop rect{animation:glow 1.6s ease-in-out infinite alternate}@keyframes glow{from{fill-opacity:.35;filter:drop-shadow(0 0 .8px var(--c))}to{fill-opacity:.8;filter:drop-shadow(0 0 3.4px var(--c))}}}.ket{display:block;color:var(--mut);font-size:13px;font-weight:400}
+.lg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:8px 0}
+.lg i{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+#info{background:var(--card);border-radius:12px;padding:10px 14px;margin:10px 0;min-height:44px}
+#steps{padding:0;list-style:none;margin:0;display:grid;gap:6px}
+#steps button{width:100%;text-align:left;padding:8px 12px;border-radius:10px;border:1px solid var(--str);background:transparent;cursor:pointer}
+#steps b{color:var(--acc)}
+.note{color:var(--mut);font-size:13px;margin-top:12px}
+</style></head><body><main>
+<h1>Denah virtual Puskesmas Palaran</h1>
+<p class="sub">Pilih tujuan. Pasien berjalan mengikuti jalur di koridor, lalu masuk ruangan lewat pintu.</p>
+<div class="row" id="chips" role="group" aria-label="Tujuan cepat"></div>
+<div class="row"><select id="sel" aria-label="Pilih tujuan"></select><label><input type="checkbox" id="reg" checked> Lewat resepsionis dan pendaftaran dulu</label></div>
+<div id="wrap"><svg id="map" role="img" aria-label="Denah 2D Puskesmas Palaran"><g id="mg" transform="scale(1,1.063)"><g id="rm"></g><path id="wl"/><g id="lb"></g><path id="route" d=""/><circle id="dot2" r="5.5" cx="-50" cy="-50"/><circle id="dot" r="2.7" cx="-50" cy="-50"/></g></svg>
+<div class="zb"><button id="zi" aria-label="Perbesar">+</button><button id="zo" aria-label="Perkecil">-</button><button id="zf" aria-label="Lihat semua" style="font-size:13px">Semua</button></div></div>
+<div class="lg"><span><i style="background:var(--hotbg);border:1px solid var(--hot)"></i>Ruangan yang dituju</span></div>
+<div id="info" aria-live="polite">Pilih tujuan di atas. Ketuk ruangan di denah untuk melihat namanya.</div>
+<ol id="steps"></ol>
+<p class="note">Denah diambil dari berkas Excel puskesmas. Seret untuk menggeser, cubit atau tombol + dan - untuk memperbesar.</p>
+</main>
+<script>
+/* ============ KONFIGURASI (boleh diedit) ============ */
+var CFG={
+ PINTU_MASUK:'PINTU MASUK',
+ RESEPSIONIS:'RESEPSIONIS',
+ PENDAFTARAN:'RUANG PENDAFTARAN',
+ LANGSUNG:['UGD','RUANG BERSALIN','TOILET','LABORATORIUM'],
+ NAMA:{'PARKIR MOBIL':'RUANG TB'},
+ NAMA_BY_KODE:{},
+ TOMBOL_CEPAT:[['RUANG PENDAFTARAN','Pendaftaran'],['UGD','UGD'],['RUANG BERSALIN','Bersalin'],['LABORATORIUM','Laboratorium'],['MUSHOLLA','Musholla']],
+ JALUR_KHUSUS:[{nama:'Ibu Hamil K1',
+        langkah:['PINTU MASUK','RESEPSIONIS','RUANG PENDAFTARAN','RUANG 1 IBU HAMIL','LABORATORIUM','RUANG 1 IBU HAMIL','RUANG 2 USG','RUANG 6 GIZI & KLASTER 2 PEMERIKSAAN','RUANG 7 PEMERIKSAAN GIGI & MULUT','RUANG FARMASI','PINTU KELUAR']},{nama:'Anak Sakit',
+        langkah:['PINTU MASUK','RESEPSIONIS','RUANG PENDAFTARAN','RUANG 6 GIZI & KLASTER 2 PEMERIKSAAN','RUANG 5 KLASTER 2 DOKTER','RUANG FARMASI','PINTU KELUAR']},{nama:'Dewasa Sakit',
+        langkah:['PINTU MASUK','RESEPSIONIS','RUANG PENDAFTARAN','RUANG 10 KLASTER 3 PEMERIKSAAN','RUANG 9 KLASTER 3 DOKTER 1','RUANG FARMASI','PINTU KELUAR']},{nama:'Gigi & Mulut',
+        langkah:['PINTU MASUK','RESEPSIONIS','RUANG PENDAFTARAN','RUANG 7 PEMERIKSAAN GIGI & MULUT','TINDAKAN GIGI & MULUT','RUANG FARMASI','PINTU KELUAR']},{nama:'Catin',
+        langkah:['PINTU MASUK','RESEPSIONIS','RUANG PENDAFTARAN','RUANG 3 IMUNISASI','RUANG 12 MANAJEMEN KETATAUSAHAAN','LABORATORIUM','RUANG 3 IMUNISASI','PINTU KELUAR']},{nama:'SKK',
+        langkah:['PINTU MASUK','RESEPSIONIS','RUANG PENDAFTARAN','RUANG 10 KLASTER 3 PEMERIKSAAN','RUANG 9 KLASTER 3 DOKTER 1','RUANG 12 MANAJEMEN KETATAUSAHAAN','PINTU KELUAR']}],
+ PUTAR_180:true,
+ MELALUI:{'RUANG BERSALIN':'RUANG PENERIMAAN BUMIL'},
+ KETERANGAN_BY_KODE:{},
+ KETERANGAN:{
+  'RUANG FARMASI':'Ambil obat sesuai resep dan dengarkan penjelasan petugas.',
+  'RUANG 1 IBU HAMIL':'Pemeriksaan kehamilan dan konsultasi ibu hamil.',
+  'RUANG 2 USG':'Pemeriksaan USG kehamilan.',
+  'RUANG 3 IMUNISASI':'Imunisasi bayi, balita, dan anak.',
+  'RUANG 4 KB':'Konsultasi dan pelayanan keluarga berencana.',
+  'RUANG 5 KLASTER 2 DOKTER':'Pemeriksaan dan konsultasi dengan dokter (klaster 2).',
+  'RUANG 6 GIZI & KLASTER 2 PEMERIKSAAN':'Konsultasi gizi dan pemeriksaan pasien klaster 2.',
+  'RUANG 7 PEMERIKSAAN GIGI & MULUT':'Pemeriksaan gigi dan mulut.',
+  'TINDAKAN GIGI & MULUT':'Tindakan perawatan gigi dan mulut.',
+  'RUANG 8 KLASTER 3 DOKTER 2':'Pemeriksaan dan konsultasi dengan dokter (klaster 3).',
+  'RUANG 9 KLASTER 3 DOKTER 1':'Pemeriksaan dan konsultasi dengan dokter (klaster 3).',
+  'TOILET PEREMPUAN':'Toilet untuk pasien dan pengunjung.',
+  'RUANG 10 KLASTER 3 PEMERIKSAAN':'Pemeriksaan pasien klaster 3.',
+  'TAMAN':'Area taman dan ruang terbuka.',
+  'PARKIR MOTOR':'Area parkir kendaraan.',
+  'RUANG PENDAFTARAN':'Daftar sebagai pasien: tunjukkan KTP atau kartu BPJS dan ambil nomor antrean.',
+  'RUANG 11 MANAJEMEN SDM, KEUANGAN, DAN MUTU':'Ruang pengelolaan SDM, keuangan, dan mutu (khusus petugas).',
+  'RUANG 12 MANAJEMEN KETATAUSAHAAN':'Pembayaran retribusi dan pencetakan surat rujukan atau surat keterangan.',
+  'RESEPSIONIS':'Sampaikan keperluan berkunjung. Petugas mengarahkan ke pendaftaran atau ruangan yang sesuai.',
+  'TEMPAT BERMAIN ANAK':'Area bermain anak selama menunggu.',
+  'WADAH BEKESAH':'Isi keterangan sesuai fungsi ruangan ini.',
+  'RUANG 13 REKAM MEDIK':'Penyimpanan dan pengelolaan berkas rekam medis.',
+  'MUSHOLLA':'Tempat ibadah.',
+  'RUANG 17 INTEGRASI (SURVEILANS, KESLING, PROMKES)':'Ruang layanan terintegrasi dan surveilans.',
+  'RUANG 16 MENYUSUI':'Ruang menyusui untuk ibu dan bayi.',
+  'RUANG 15 PDP':'Isi keterangan sesuai fungsi ruang PDP.',
+  'RUANG 14 KEPALA PUSKESMAS':'Ruang kepala puskesmas (khusus petugas).',
+  'TOILET LAKI-LAKI':'Toilet untuk pasien dan pengunjung.',
+  'LABORATORIUM':'Pemeriksaan sampel darah, dahak, atau urine.',
+  'TOILET':'Toilet untuk pasien dan pengunjung.',
+  'RUANG PASCA SALIN':'Perawatan ibu setelah persalinan.',
+  'RUANG PERAWATAN LAKI-LAKI DEWASA':'Rawat inap pasien laki-laki dewasa.',
+  'RUANG PERAWATAN ANAK':'Rawat inap pasien anak.',
+  'RUANG PERAWATAN PEREMPUAN DEWASA':'Rawat inap pasien perempuan dewasa.',
+  'GUDANG FARMASI':'Penyimpanan obat (khusus petugas).',
+  'GUDANG VAKSIN':'Penyimpanan vaksin (khusus petugas).',
+  'LAUNDRY':'Pencucian linen (khusus petugas).',
+  'PENAMPUNGAN LIMBAH MEDIS':'Penampungan sementara limbah medis (khusus petugas).',
+  'IPAL':'Pengolahan air limbah (khusus petugas).',
+  'RUANG BERSALIN':'Pertolongan persalinan. Masuk lewat pintu dalam dari Ruang Penerimaan Bumil.',
+  'RUANG PENERIMAAN BUMIL':'Penerimaan ibu hamil dan pemeriksaan awal. Dari sini ada pintu dalam ke Ruang Bersalin.',
+  'RUANG INFORMASI RAWAT INAP':'Informasi dan administrasi rawat inap.',
+  'UGD':'Penanganan gawat darurat. Langsung ke sini tanpa mendaftar dulu.',
+  'RUANG STERILISASI':'Sterilisasi alat medis (khusus petugas).',
+  'PARKIR MOBIL':'Area parkir kendaraan.',
+  'PINTU MASUK':'Masuk lewat pintu utama. Pakai masker bila batuk atau pilek.',
+  'PINTU KELUAR':'Pintu keluar setelah selesai dilayani.'
+ }
+};
+/* ============ AKHIR KONFIGURASI ============ */
+</script>
+<script>
+/* ---- Program denah (tidak perlu diedit) ---- */
+
+function mulai(D){var K=1.063,W=340,H=370,R=D.rooms,ROT=CFG.PUTAR_180!==false,Q=D.all,CX=(Q[0]+Q[2])/2,CY=(Q[1]+Q[3])/2*K;
+var AC={UGD:1,IPAL:1,PDP:1,KB:1,USG:1,SDM:1};
+function tc(s){return s.split(' ').map(function(w){return AC[w]||/^[0-9(]/.test(w)||w.length<2?w:w[0]+w.slice(1).toLowerCase()}).join(' ')}
+function fitLabel(nm,w,h){var ws=nm.split(' '),c=[[nm]],i,j;for(i=1;i<ws.length;i++){c.push([ws.slice(0,i).join(' '),ws.slice(i).join(' ')]);for(j=i+1;j<ws.length;j++)c.push([ws.slice(0,i).join(' '),ws.slice(i,j).join(' '),ws.slice(j).join(' ')])}
+var b=null;c.forEach(function(l){var mx=Math.max.apply(0,l.map(function(s){return s.length})),fs=Math.min(2.1,w*.9/(mx*.62+.3),h*.85/(l.length*1.25));if(!b||fs>b.fs)b={fs:fs,lines:l}});return b}
+R.forEach(function(r,i){var nn=CFG.NAMA_BY_KODE[i];if(nn===undefined)nn=CFG.NAMA[r.name];if(nn!==undefined&&nn!==r.name){r.name=nn;var f=nn?fitLabel(nn,r.w,r.h):{fs:1,lines:[]};r.lines=f.lines;r.fs=+f.fs.toFixed(2)}});
+var cnt={};R.forEach(function(r){if(!r.name){r.label='Ruangan tanpa nama';return}cnt[r.name]=(cnt[r.name]||0)+1;r.label=tc(r.name)+(cnt[r.name]>1?' ('+cnt[r.name]+')':'')});
+function rp(a){return a.map(function(v){return'M'+v[1]+' '+v[0]+'h'+v[2]+'v1h-'+v[2]+'z'}).join('')}
+document.getElementById('wl').setAttribute('d',D.WH.map(function(v){return'M'+v[1]+' '+v[0]+'h'+v[2]}).join('')+D.WV.map(function(v){return'M'+v[0]+' '+v[1]+'v'+v[2]}).join(''));
+var h='',tl='';R.forEach(function(r,i){var n=r.lines.length;
+ h+='<g class="room'+(r.out?' out':'')+(r.fl?' fl':'')+'" data-i="'+i+'">'+(r.fl?'<rect x="'+r.x+'" y="'+r.y+'" width="'+r.w+'" height="'+r.h+'" rx=".8"/>':'<path d="'+rp(r.cells)+'"/>')+'</g>';
+ if(n)tl+='<text class="lbl" '+(ROT?'transform="rotate(180 '+r.cx+' '+r.cy+')" ':'')+'text-anchor="middle" dominant-baseline="central" font-size="'+r.fs+'">'+r.lines.map(function(l,j){return'<tspan x="'+r.cx+'" y="'+(r.cy+(j-(n-1)/2)*r.fs*1.2)+'">'+l.replace(/&/g,'&amp;')+'</tspan>'}).join('')+'</text>'});
+document.getElementById('rm').innerHTML=h;document.getElementById('lb').innerHTML=tl;document.getElementById('mg').setAttribute('transform',(ROT?'rotate(180 '+CX+' '+CY+') ':'')+'scale(1,'+K+')');
+var NODES=D.nodes,ADJ=NODES.map(function(){return[]});
+D.edges.forEach(function(e){var w=Math.hypot(NODES[e[0]][0]-NODES[e[1]][0],NODES[e[0]][1]-NODES[e[1]][1]);ADJ[e[0]].push([e[1],w]);ADJ[e[1]].push([e[0],w])});
+function dij(s){var n=NODES.length,d=[],p=[],dn=[],i;for(i=0;i<n;i++){d.push(Infinity);p.push(-1);dn.push(0)}d[s]=0;
+ for(;;){var u=-1,m=Infinity;for(i=0;i<n;i++)if(!dn[i]&&d[i]<m){m=d[i];u=i}if(u<0)break;dn[u]=1;ADJ[u].forEach(function(e){var c=d[u]+e[1];if(c<d[e[0]]){d[e[0]]=c;p[e[0]]=u}})}return[d,p]}
+function ctr(r){return[r.cx,r.cy]}
+function leg(from,fd,to){var dd=dij(fd[4]),dist=dd[0],pv=dd[1],best=null,bc=Infinity;
+ to.doors.forEach(function(d){var c=dist[d[4]];if(c<bc){bc=c;best=d}});
+ var path=[],u=best[4];while(u!=-1){path.push(NODES[u]);u=pv[u]}path.reverse();return{pts:path,door:best}}
+var svg=document.getElementById('map'),vb=[0,0,100,100],dot=document.getElementById('dot'),dot2=document.getElementById('dot2'),rt=document.getElementById('route'),raf=0;
+function setVB(x,y,w){var a=svg.clientWidth/Math.max(svg.clientHeight,1);vb=[x,y,w,w/a];svg.setAttribute('viewBox',vb.join(' '))}
+function fit(b,pad,minw){var xs=ROT?[2*CX-b[0],2*CX-b[2]]:[b[0],b[2]],ys=ROT?[2*CY-b[1]*K,2*CY-b[3]*K]:[b[1]*K,b[3]*K],a=svg.clientWidth/Math.max(svg.clientHeight,1);
+ var x0=Math.min(xs[0],xs[1])-pad,x1=Math.max(xs[0],xs[1])+pad,y0=Math.min(ys[0],ys[1])-pad*K,y1=Math.max(ys[0],ys[1])+pad*K,w=Math.max(x1-x0,(y1-y0)*a,minw);setVB((x0+x1)/2-w/2,(y0+y1)/2-w/a/2,w)}
+var ALL=D.all;
+function zoom(f,px,py){var w=Math.min(Math.max(vb[2]*f,25),420);var ax=(px-vb[0])/vb[2],ay=(py-vb[1])/vb[3];var hh=w*vb[3]/vb[2];vb=[px-ax*w,py-ay*hh,w,hh];svg.setAttribute('viewBox',vb.join(' '))}
+function mid(){return[vb[0]+vb[2]/2,vb[1]+vb[3]/2]}
+document.getElementById('zi').onclick=function(){var m=mid();zoom(.7,m[0],m[1])};document.getElementById('zo').onclick=function(){var m=mid();zoom(1.4,m[0],m[1])};document.getElementById('zf').onclick=function(){fit(ALL,0,0)};
+function pt(e){var r=svg.getBoundingClientRect();return[vb[0]+(e.clientX-r.left)/r.width*vb[2],vb[1]+(e.clientY-r.top)/r.height*vb[3]]}
+svg.addEventListener('wheel',function(e){e.preventDefault();var p=pt(e);zoom(e.deltaY>0?1.15:.87,p[0],p[1])},{passive:false});
+var ptr={},last=0,moved=0;
+svg.addEventListener('pointerdown',function(e){ptr[e.pointerId]=[e.clientX,e.clientY];moved=0});
+svg.addEventListener('pointermove',function(e){var o=ptr[e.pointerId];if(!o)return;var ks=Object.keys(ptr),r=svg.getBoundingClientRect();
+ if(ks.length==1){var dx=e.clientX-o[0],dy=e.clientY-o[1];moved+=Math.abs(dx)+Math.abs(dy);vb[0]-=dx/r.width*vb[2];vb[1]-=dy/r.height*vb[3];svg.setAttribute('viewBox',vb.join(' '))}
+ else{var o2=ptr[ks.filter(function(k){return k!=e.pointerId})[0]],d0=Math.hypot(o[0]-o2[0],o[1]-o2[1]),d1=Math.hypot(e.clientX-o2[0],e.clientY-o2[1]);moved+=9;var m=pt({clientX:(e.clientX+o2[0])/2,clientY:(e.clientY+o2[1])/2});if(d1>0)zoom(d0/d1,m[0],m[1])}
+ ptr[e.pointerId]=[e.clientX,e.clientY]});
+['pointerup','pointercancel','pointerleave'].forEach(function(n){svg.addEventListener(n,function(e){delete ptr[e.pointerId]})});
+var info=document.getElementById('info'),steps=document.getElementById('steps'),sel=document.getElementById('sel'),regc=document.getElementById('reg');
+function ket(i){var k=CFG.KETERANGAN_BY_KODE[i];if(k===undefined)k=CFG.KETERANGAN[R[i].name];return k||''}
+function show(i){var r=R[i];info.innerHTML='<b>'+r.label+'</b> <small>(kode '+i+')</small>'+(ket(i)?'<br>'+ket(i).replace(/</g,'&lt;'):'')+(r.nodoor&&!r.out?'<br><small>Jalur berhenti di titik terdekat karena pintu belum digambar.</small>':'')}
+svg.addEventListener('click',function(e){if(moved>6)return;var g=e.target.closest&&e.target.closest('.room');if(g)show(+g.dataset.i)});
+function idx(n){var i=R.findIndex(function(r){return r.name===n});if(i<0){info.textContent='Pengaturan: ruangan "'+n+'" tidak ditemukan. Periksa penulisan nama di bagian KONFIGURASI.';throw new Error(n)}return i}
+function planFor(di){var ent=idx(CFG.PINTU_MASUK),res=idx(CFG.RESEPSIONIS),reg=idx(CFG.PENDAFTARAN),nm=R[di].name,via=CFG.MELALUI[nm];
+ var direct=!regc.checked||R[di].out||CFG.LANGSUNG.indexOf(nm)>-1;
+ var s=[ent];if(!direct&&di!=res){s.push(res);if(di!=reg)s.push(reg)}
+ if(via){var vi=idx(via);if(s.indexOf(vi)<0)s.push(vi)}
+ s.push(di);return s}
+var COL=['#2BA3F5','#22C58B','#F2A541','#E55CC8'];
+function go(stops,key){var di=stops[stops.length-1],f=R[stops[0]],cur=f.doors[0],prev=f,pts=f.fl?[[cur[0],cur[1]]]:[ctr(f),[cur[0],cur[1]]];
+ for(var s=1;s<stops.length;s++){var to=R[stops[s]],via=CFG.MELALUI[to.name];
+  if(via&&prev.name===via){pts.push(ctr(to));cur=to.doors[0];prev=to;continue}
+  var l=leg(prev,cur,to);pts=pts.concat(l.pts);var dr=l.door;pts.push([dr[0],dr[1]]);pts.push(ctr(to));
+  var nx=stops[s+1],inn=nx!==undefined&&CFG.MELALUI[R[nx].name]===to.name;
+  if(s<stops.length-1&&!inn){pts.push([dr[0],dr[1]]);pts.push([dr[2]+.5,dr[3]+.5])}cur=dr;prev=to}
+ rt.setAttribute('d',pts.map(function(p,i){return(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}).join(' '));
+ document.querySelectorAll('.room').forEach(function(g){var x=stops.indexOf(+g.dataset.i);g.classList.toggle('stop',x>-1);g.classList.toggle('dest',+g.dataset.i==di);if(x>-1)g.style.setProperty('--c',COL[x%4])});
+ document.querySelectorAll('#chips .chip').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.key===key)});sel.value=key.charAt(0)==='r'?di:'';
+ var xs=pts.map(function(p){return p[0]}),ys=pts.map(function(p){return p[1]});fit([Math.min.apply(0,xs),Math.min.apply(0,ys),Math.max.apply(0,xs),Math.max.apply(0,ys)],12,70);
+ steps.innerHTML='';stops.forEach(function(k,x){var r=R[k],li=document.createElement('li'),b=document.createElement('button'),via=CFG.MELALUI[r.name],txt;
+  if(x==0)txt='Mulai dari '+r.label;else if(via&&R[stops[x-1]].name===via)txt='Masuk lewat pintu dalam ke '+r.label;else txt='Menuju '+r.label+(r.nodoor&&!r.out?' (ikuti koridor ke sisi ruangan)':', masuk lewat pintu');
+  b.style.borderLeft='6px solid '+COL[x%4];b.innerHTML='<b>'+(x+1)+'.</b> ';b.appendChild(document.createTextNode(txt));
+  if(ket(k)){var sp=document.createElement('span');sp.className='ket';sp.textContent=ket(k);b.appendChild(sp)}
+  b.onclick=function(){show(k);fit([r.x,r.y,r.x+r.w,r.y+r.h],10,50)};li.appendChild(b);steps.appendChild(li)});
+ show(di);cancelAnimationFrame(raf);var L=rt.getTotalLength();
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){dot.setAttribute('cx',-50);dot2.setAttribute('cx',-50);return}
+ (function f(t){var p=rt.getPointAtLength(((t%8000)/8000)*L);dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y);dot2.setAttribute('cx',p.x);dot2.setAttribute('cy',p.y);raf=requestAnimationFrame(f)})(0)}
+var cur0=null;function run(t,v){cur0={t:t,v:v};if(t==='r')go(planFor(v),'r'+v);else go(CFG.JALUR_KHUSUS[v].langkah.map(idx),'c'+v)}
+sel.innerHTML='<option value="">Pilih tujuan...</option>';
+R.forEach(function(r,i){if(!r.name||/PARKIR|TAMAN|PINTU MASUK/.test(r.name))return;var o=document.createElement('option');o.value=i;o.textContent=r.label;sel.appendChild(o)});
+sel.onchange=function(){if(sel.value!=='')run('r',+sel.value)};regc.onchange=function(){if(cur0&&cur0.t==='r')run('r',cur0.v)};
+function chip(txt,key,fn){var b=document.createElement('button');b.className='chip';b.textContent=txt;b.dataset.key=key;b.onclick=fn;document.getElementById('chips').appendChild(b)}
+CFG.TOMBOL_CEPAT.forEach(function(c){var i=R.findIndex(function(r){return r.name===c[0]});if(i>-1)chip(c[1],'r'+i,function(){run('r',i)})});
+CFG.JALUR_KHUSUS.forEach(function(j,k){chip(j.nama,'c'+k,function(){run('c',k)})});
+fit(ALL,0,0);addEventListener('resize',function(){fit(ALL,0,0)});
+
+}
+</script>
+<script>
+/* ---- DATA denah dari Excel (jangan diedit) ---- */
+mulai({"rooms":[{"id":0,"name":"RUANG FARMASI","cells":[[133,45,26],[129,45,26],[142,45,26],[138,45,26],[116,45,26],[112,45,26],[125,45,26],[121,45,26],[117,45,26],[134,45,26],[130,45,26],[126,45,26],[139,45,26],[135,45,26],[113,45,26],[109,45,26],[122,45,26],[118,45,26],[131,45,26],[127,45,26],[110,45,26],[140,45,26],[115,45,26],[119,45,26],[128,45,26],[124,45,26],[137,45,26],[111,45,26],[120,45,26],[108,45,26],[141,45,26],[114,45,26],[123,45,26],[132,45,26],[136,45,26]],"x":45,"y":108,"w":26,"h":35,"doors":[[57.63,107.6,57.13,107.1,36]],"lines":["RUANG","FARMASI"],"fs":2.1,"cx":58.0,"cy":125.5,"out":false},{"id":1,"name":"RUANG 1 IBU HAMIL","cells":[[155,54,21],[151,54,21],[164,54,21],[160,54,21],[156,54,21],[169,54,21],[165,54,21],[162,54,21],[171,54,21],[167,54,21],[150,54,21],[159,54,21],[168,54,21],[149,54,21],[158,54,21],[157,54,21],[166,54,21],[154,54,21],[163,54,21],[153,54,21],[152,54,21],[161,54,21],[170,54,21]],"x":54,"y":149,"w":21,"h":23,"doors":[[75.11,168.7,74.61,168.2,57]],"lines":["RUANG 1","IBU HAMIL"],"fs":2.1,"cx":64.5,"cy":160.5,"out":false},{"id":2,"name":"RUANG 2 USG","cells":[[172,54,21],[181,54,21],[183,54,21],[188,54,21],[174,54,21],[178,54,21],[180,54,21],[176,54,21],[187,54,21],[185,54,21],[177,54,21],[173,54,21],[186,54,21],[182,54,21],[175,54,21],[184,54,21],[179,54,21]],"x":54,"y":172,"w":21,"h":17,"doors":[[74.53,176.3,74.03,175.8,58]],"lines":["RUANG 2","USG"],"fs":2.1,"cx":64.5,"cy":180.5,"out":false},{"id":3,"name":"RUANG 3 IMUNISASI","cells":[[196,54,21],[192,54,21],[201,54,21],[197,54,21],[189,54,21],[198,54,21],[194,54,21],[205,54,21],[203,54,21],[191,54,21],[195,54,21],[204,54,21],[200,54,21],[193,54,21],[202,54,21],[190,54,21],[199,54,21]],"x":54,"y":189,"w":21,"h":17,"doors":[[74.95,201.7,74.45,201.2,65]],"lines":["RUANG 3","IMUNISASI"],"fs":2.1,"cx":64.5,"cy":197.5,"out":false},{"id":4,"name":"RUANG 4 KB","cells":[[209,54,21],[218,54,21],[214,54,21],[210,54,21],[206,54,21],[219,54,21],[215,54,21],[212,54,21],[216,54,21],[221,54,21],[213,54,21],[222,54,21],[211,54,21],[207,54,21],[220,54,21],[208,54,21],[217,54,21]],"x":54,"y":206,"w":21,"h":17,"doors":[[75.53,210.89,75.03,210.39,64]],"lines":["RUANG 4","KB"],"fs":2.1,"cx":64.5,"cy":214.5,"out":false},{"id":5,"name":"RUANG 5 KLASTER 2 DOKTER","cells":[[230,54,21],[226,54,21],[239,54,21],[235,54,21],[227,54,21],[223,54,21],[236,54,21],[232,54,21],[224,54,21],[237,54,21],[233,54,21],[225,54,21],[234,54,21],[231,54,21],[228,54,21],[229,54,21],[238,54,21]],"x":54,"y":223,"w":21,"h":17,"doors":[[75.11,236.5,74.61,236.0,63]],"lines":["RUANG 5","KLASTER 2","DOKTER"],"fs":2.1,"cx":64.5,"cy":231.5,"out":false},{"id":6,"name":"RUANG 6 GIZI & KLASTER 2 PEMERIKSAAN","cells":[[248,54,21],[244,54,21],[257,54,21],[253,54,21],[245,54,21],[241,54,21],[250,54,21],[249,54,21],[254,54,21],[246,54,21],[242,54,21],[255,54,21],[251,54,21],[243,54,21],[252,54,21],[256,54,21],[240,54,21],[247,54,21]],"x":54,"y":240,"w":21,"h":18,"doors":[[74.95,243.3,74.45,242.8,62]],"lines":["RUANG 6","GIZI &","KLASTER 2","PEMERIKSAAN"],"fs":2.1,"cx":64.5,"cy":249.0,"out":false},{"id":7,"name":"RUANG 7 PEMERIKSAAN GIGI & MULUT","cells":[[274,54,21],[262,54,21],[258,54,21],[267,54,21],[263,54,21],[259,54,21],[272,54,21],[268,54,21],[264,54,21],[260,54,21],[273,54,21],[269,54,21],[271,54,21],[261,54,21],[270,54,21],[266,54,21],[265,54,21]],"x":54,"y":258,"w":21,"h":17,"doors":[[74.95,272.1,74.45,271.6,61]],"lines":["RUANG 7","PEMERIKSAAN","GIGI & MULUT"],"fs":2.1,"cx":64.5,"cy":266.5,"out":false},{"id":8,"name":"TINDAKAN GIGI & MULUT","cells":[[278,54,21],[283,54,21],[285,54,21],[294,54,21],[290,54,21],[275,54,21],[284,54,21],[293,54,21],[276,54,21],[281,54,21],[277,54,21],[286,54,21],[292,54,21],[280,54,21],[289,54,21],[279,54,21],[288,54,21],[287,54,21],[282,54,21],[291,54,21]],"x":54,"y":275,"w":21,"h":20,"doors":[[74.95,272.1,74.45,271.6,61]],"lines":["TINDAKAN","GIGI & MULUT"],"fs":2.1,"cx":64.5,"cy":285.0,"out":false,"nodoor":1},{"id":9,"name":"RUANG 8 KLASTER 3 DOKTER 2","cells":[[297,54,21],[309,54,21],[306,54,21],[302,54,21],[303,54,21],[299,54,21],[308,54,21],[295,54,21],[301,54,21],[310,54,21],[298,54,21],[307,54,21],[304,54,21],[296,54,21],[305,54,21],[300,54,21]],"x":54,"y":295,"w":21,"h":16,"doors":[[74.95,299.1,74.45,298.6,60]],"lines":["RUANG 8","KLASTER 3","DOKTER 2"],"fs":2.1,"cx":64.5,"cy":303.0,"out":false},{"id":10,"name":"RUANG 9 KLASTER 3 DOKTER 1","cells":[[313,54,21],[315,54,21],[311,54,21],[322,54,21],[324,54,21],[320,54,21],[312,54,21],[321,54,21],[317,54,21],[326,54,21],[318,54,21],[319,54,21],[325,54,21],[314,54,21],[316,54,21],[323,54,21]],"x":54,"y":311,"w":21,"h":16,"doors":[[75.11,322.89,74.61,322.39,59]],"lines":["RUANG 9","KLASTER 3","DOKTER 1"],"fs":2.1,"cx":64.5,"cy":319.0,"out":false},{"id":11,"name":"TOILET PEREMPUAN","cells":[[332,54,21],[329,54,16],[338,54,21],[337,54,21],[334,54,21],[331,54,16],[330,54,16],[333,54,21],[335,54,21],[327,54,16],[336,54,21],[328,54,16]],"x":54,"y":327,"w":21,"h":12,"doors":[[70.21,330.2,69.71,329.7,79]],"lines":["TOILET","PEREMPUAN"],"fs":2.1,"cx":63.6,"cy":333.4,"out":false,"nodoor":1},{"id":12,"name":"","cells":[[328,70,5],[331,70,5],[329,70,5],[327,70,5],[330,70,5]],"x":70,"y":327,"w":5,"h":5,"doors":[[70.21,330.2,69.71,329.7,79]],"lines":[],"fs":1,"cx":72.5,"cy":329.5,"out":false},{"id":13,"name":"RUANG 10 KLASTER 3 PEMERIKSAAN","cells":[[349,79,29],[345,79,29],[358,79,29],[354,79,29],[351,79,29],[360,79,29],[356,79,29],[342,79,29],[348,79,29],[344,79,29],[357,79,29],[353,79,29],[362,79,29],[343,79,29],[352,79,29],[361,79,29],[363,79,29],[346,79,29],[355,79,29],[347,79,29],[350,79,29],[359,79,29]],"x":79,"y":342,"w":29,"h":22,"doors":[[82.85,342.0,82.35,341.5,74]],"lines":["RUANG 10","KLASTER 3","PEMERIKSAAN"],"fs":2.1,"cx":93.5,"cy":353.0,"out":false},{"id":14,"name":"TAMAN","cells":[[88,86,86],[81,86,86],[84,86,86],[80,86,86],[87,86,86],[89,86,86],[83,86,86],[85,86,86],[86,86,86],[82,86,86]],"x":86,"y":80,"w":86,"h":10,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["TAMAN"],"fs":2.1,"cx":129.0,"cy":85.0,"out":true,"nodoor":1},{"id":15,"name":"","cells":[[316,91,32],[310,91,15],[275,91,15],[312,91,32],[325,91,32],[319,91,32],[284,91,15],[321,91,32],[280,91,15],[293,91,15],[289,91,15],[302,91,15],[298,91,15],[263,91,15],[311,91,32],[307,91,15],[272,91,15],[268,91,15],[281,91,15],[277,91,15],[313,91,32],[290,91,15],[286,91,15],[322,91,32],[299,91,15],[264,91,15],[295,91,15],[318,91,32],[273,91,15],[292,91,15],[304,91,15],[269,91,15],[301,91,15],[278,91,15],[308,91,15],[317,91,32],[315,91,32],[324,91,32],[287,91,15],[296,91,15],[305,91,15],[270,91,15],[314,91,32],[279,91,15],[323,91,32],[288,91,15],[297,91,15],[306,91,15],[267,91,15],[276,91,15],[285,91,15],[303,91,15],[282,91,15],[291,91,15],[300,91,15],[265,91,15],[309,91,15],[274,91,15],[283,91,15],[320,91,32],[262,91,15],[271,91,15],[266,91,15],[294,91,15]],"x":91,"y":262,"w":32,"h":64,"doors":[[110.22,287.89,109.72,287.39,45]],"lines":[],"fs":1,"cx":101.9,"cy":299.1,"out":false,"nodoor":1},{"id":16,"name":"PARKIR MOTOR","cells":[[116,92,27],[115,92,27],[117,92,27]],"x":92,"y":115,"w":27,"h":3,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["PARKIR MOTOR"],"fs":2.04,"cx":105.5,"cy":116.5,"out":true,"nodoor":1},{"id":17,"name":"RUANG PENDAFTARAN","cells":[[281,106,42],[277,106,42],[290,106,27],[290,145,3],[286,106,27],[286,145,3],[299,106,27],[299,145,3],[282,106,42],[295,106,27],[295,145,3],[291,106,27],[291,145,3],[304,106,27],[304,145,3],[300,106,27],[300,145,3],[278,106,42],[309,106,42],[285,106,27],[285,145,3],[306,106,42],[283,106,27],[283,145,3],[294,106,27],[294,145,3],[296,106,27],[296,145,3],[305,106,42],[301,106,27],[301,145,3],[279,106,42],[310,106,42],[288,106,27],[288,145,3],[284,106,27],[284,145,3],[297,106,27],[297,145,3],[280,106,42],[293,106,27],[293,145,3],[289,106,27],[289,145,3],[302,106,27],[302,145,3],[298,106,27],[298,145,3],[307,106,42],[303,106,27],[303,145,3],[308,106,42],[287,106,27],[287,145,3],[292,106,27],[292,145,3]],"x":106,"y":277,"w":42,"h":34,"doors":[[132.85,288.0,132.35,287.5,46],[133.0,298.4,132.5,297.9,48]],"lines":["RUANG","PENDAFTARAN"],"fs":2.1,"cx":124.3,"cy":294.0,"out":false},{"id":18,"name":"RUANG 11 MANAJEMEN SDM, KEUANGAN, DAN MUTU","cells":[[347,108,31],[348,108,31],[344,108,31],[355,108,31],[357,108,31],[353,108,31],[360,108,31],[362,108,31],[343,108,31],[352,108,31],[350,108,31],[361,108,31],[359,108,31],[349,108,31],[345,108,31],[358,108,31],[354,108,31],[351,108,31],[342,108,31],[346,108,31],[356,108,31],[363,108,31]],"x":108,"y":342,"w":31,"h":22,"doors":[[111.63,342.2,111.13,341.7,75]],"lines":["RUANG 11","MANAJEMEN","SDM, KEUANGAN, DAN MUTU"],"fs":1.92,"cx":123.5,"cy":353.0,"out":false},{"id":19,"name":"","cells":[[268,114,49],[281,148,15],[322,130,33],[296,148,15],[273,114,49],[269,114,49],[282,148,15],[265,114,49],[293,148,15],[324,130,33],[298,148,15],[263,114,49],[318,130,33],[314,130,33],[275,114,49],[299,148,15],[276,114,49],[289,148,15],[272,114,49],[294,148,15],[309,148,15],[305,148,15],[270,114,49],[321,130,33],[306,148,15],[311,130,33],[266,114,49],[262,114,49],[271,114,49],[312,130,33],[286,148,15],[317,130,33],[283,148,15],[288,148,15],[274,114,49],[315,130,33],[325,130,33],[295,148,15],[301,148,15],[310,148,15],[302,148,15],[307,148,15],[278,148,15],[264,114,49],[279,148,15],[323,130,33],[284,148,15],[285,148,15],[320,130,33],[267,114,49],[291,148,15],[300,148,15],[292,148,15],[297,148,15],[277,148,15],[308,148,15],[304,148,15],[313,130,33],[290,148,15],[287,148,15],[303,148,15],[280,148,15],[316,130,33],[319,130,33]],"x":114,"y":262,"w":49,"h":64,"doors":[[140.63,256.2,140.13,255.7,28]],"lines":[],"fs":1,"cx":145.8,"cy":290.6,"out":false,"nodoor":1},{"id":20,"name":"PARKIR MOTOR","cells":[[116,131,31],[115,131,31],[117,131,31]],"x":131,"y":115,"w":31,"h":3,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["PARKIR MOTOR"],"fs":2.04,"cx":146.5,"cy":116.5,"out":true,"nodoor":1},{"id":21,"name":"","cells":[[302,133,12],[284,133,12],[298,133,12],[293,133,12],[290,133,12],[303,133,12],[299,133,12],[286,133,12],[295,133,12],[294,133,12],[291,133,12],[287,133,12],[300,133,12],[304,133,12],[283,133,12],[296,133,12],[292,133,12],[301,133,12],[288,133,12],[297,133,12],[289,133,12],[285,133,12]],"x":133,"y":283,"w":12,"h":22,"doors":[[133.0,298.4,132.5,297.9,48]],"lines":[],"fs":1,"cx":139.0,"cy":294.0,"out":false,"nodoor":1},{"id":22,"name":"RUANG 12 MANAJEMEN KETATAUSAHAAN","cells":[[348,139,15],[357,139,15],[349,139,15],[345,139,15],[358,139,15],[354,139,15],[363,139,15],[342,139,15],[355,139,15],[343,139,15],[352,139,15],[361,139,15],[344,139,15],[362,139,15],[350,139,15],[359,139,15],[347,139,15],[356,139,15],[353,139,15],[351,139,15],[360,139,15],[346,139,15]],"x":139,"y":342,"w":15,"h":22,"doors":[[148.42,342.4,147.92,341.9,76]],"lines":["RUANG 12","MANAJEMEN","KETATAUSAHAAN"],"fs":1.61,"cx":146.5,"cy":353.0,"out":false},{"id":23,"name":"RESEPSIONIS","cells":[[255,141,8],[252,141,8],[251,141,8],[261,141,8],[260,141,8],[257,141,8],[254,141,8],[256,141,8],[253,141,8],[250,141,8],[259,141,8],[258,141,8]],"x":141,"y":250,"w":8,"h":12,"doors":[[140.63,256.2,140.13,255.7,28]],"lines":["RESEPSIONIS"],"fs":1.01,"cx":145.0,"cy":256.0,"out":false},{"id":24,"name":"TEMPAT BERMAIN ANAK","cells":[[258,149,14],[255,149,14],[254,149,14],[250,149,14],[259,149,14],[256,149,14],[252,149,14],[261,149,14],[251,149,14],[260,149,14],[257,149,14],[253,149,14]],"x":149,"y":250,"w":14,"h":12,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["TEMPAT","BERMAIN","ANAK"],"fs":2.1,"cx":156.0,"cy":256.0,"out":false,"nodoor":1},{"id":25,"name":"WADAH BEKESAH","cells":[[181,151,49],[194,151,49],[177,151,49],[190,151,49],[205,151,49],[201,151,49],[178,151,49],[175,151,49],[191,151,49],[187,151,49],[196,151,49],[173,151,49],[188,151,49],[184,151,49],[197,151,49],[193,151,49],[185,151,49],[182,151,49],[203,151,49],[199,151,49],[204,151,49],[200,151,49],[174,151,49],[198,151,49],[180,151,49],[195,151,49],[186,151,49],[183,151,49],[172,151,49],[189,151,49],[202,151,49],[176,151,49],[179,151,49],[192,151,49]],"x":151,"y":172,"w":49,"h":34,"doors":[[170.21,205.6,169.71,205.1,85]],"lines":["WADAH BEKESAH"],"fs":2.1,"cx":175.5,"cy":189.0,"out":false},{"id":26,"name":"RUANG 13 REKAM MEDIK","cells":[[352,154,15],[348,154,15],[361,154,15],[357,154,15],[349,154,15],[358,154,15],[346,154,15],[350,154,15],[359,154,15],[355,154,15],[347,154,15],[343,154,15],[356,154,15],[344,154,15],[353,154,15],[345,154,15],[354,154,15],[363,154,15],[342,154,15],[351,154,15],[360,154,15],[362,154,15]],"x":154,"y":342,"w":15,"h":22,"doors":[[158.42,341.8,157.92,341.3,77]],"lines":["RUANG 13","REKAM MEDIK"],"fs":1.9,"cx":161.5,"cy":353.0,"out":false},{"id":27,"name":"","cells":[[216,163,37],[213,163,37],[231,163,37],[240,163,37],[236,163,37],[214,163,37],[210,163,37],[226,163,37],[211,163,37],[207,163,37],[220,163,37],[208,163,37],[221,163,37],[217,163,37],[233,163,37],[218,163,37],[223,163,37],[227,163,37],[209,163,37],[224,163,37],[230,163,37],[234,163,37],[237,163,37],[239,163,37],[229,163,37],[206,163,37],[232,163,37],[219,163,37],[222,163,37],[225,163,37],[235,163,37],[238,163,37],[212,163,37],[215,163,37],[228,163,37]],"x":163,"y":206,"w":37,"h":35,"doors":[[170.21,212.6,169.71,212.1,84]],"lines":[],"fs":1,"cx":181.5,"cy":223.5,"out":false,"nodoor":1},{"id":28,"name":"MUSHOLLA","cells":[[367,173,33],[363,173,33],[372,173,33],[365,173,33],[376,173,33],[374,173,33],[368,173,33],[364,173,33],[377,173,33],[360,173,33],[373,173,33],[369,173,33],[378,173,33],[361,173,33],[370,173,33],[366,173,33],[379,173,33],[375,173,33],[362,173,33],[371,173,33],[380,173,33]],"x":173,"y":360,"w":33,"h":21,"doors":[[195.21,360.4,194.71,359.9,56]],"lines":["MUSHOLLA"],"fs":2.1,"cx":189.5,"cy":370.5,"out":false},{"id":29,"name":"RUANG 17 INTEGRASI (SURVEILANS, KESLING, PROMKES)","cells":[[270,179,21],[274,179,21],[262,179,21],[271,179,21],[267,179,21],[276,179,21],[268,179,21],[264,179,21],[277,179,21],[273,179,21],[269,179,21],[266,179,21],[275,179,21],[263,179,21],[265,179,21],[272,179,21]],"x":179,"y":262,"w":21,"h":16,"doors":[[178.63,265.4,178.13,264.9,66]],"lines":["RUANG 17","INTEGRASI","(SURVEILANS, KESLING, PROMKES)"],"fs":1.0,"cx":189.5,"cy":270.0,"out":false},{"id":30,"name":"RUANG 16 MENYUSUI","cells":[[289,179,21],[283,179,21],[279,179,21],[292,179,21],[288,179,21],[280,179,21],[285,179,21],[282,179,21],[286,179,21],[284,179,21],[293,179,21],[278,179,21],[287,179,21],[291,179,21],[281,179,21],[290,179,21]],"x":179,"y":278,"w":21,"h":16,"doors":[[178.85,290.8,178.35,290.3,67]],"lines":["RUANG 16","MENYUSUI"],"fs":2.1,"cx":189.5,"cy":286.0,"out":false},{"id":31,"name":"RUANG 15 PDP","cells":[[300,179,21],[298,179,21],[307,179,21],[301,179,21],[297,179,21],[306,179,21],[294,179,21],[303,179,21],[296,179,21],[305,179,21],[295,179,21],[304,179,21],[302,179,21],[308,179,21],[299,179,21]],"x":179,"y":294,"w":21,"h":15,"doors":[[178.85,297.6,178.35,297.1,68]],"lines":["RUANG 15","PDP"],"fs":2.1,"cx":189.5,"cy":301.5,"out":false},{"id":32,"name":"RUANG 14 KEPALA PUSKESMAS","cells":[[319,179,21],[315,179,21],[324,179,21],[309,179,21],[318,179,21],[316,179,21],[310,179,21],[317,179,21],[322,179,21],[314,179,21],[323,179,21],[313,179,21],[311,179,21],[320,179,21],[312,179,21],[321,179,21]],"x":179,"y":309,"w":21,"h":16,"doors":[[178.85,321.2,178.35,320.7,69]],"lines":["RUANG 14","KEPALA","PUSKESMAS"],"fs":2.1,"cx":189.5,"cy":317.0,"out":false},{"id":33,"name":"TOILET LAKI-LAKI","cells":[[336,179,21],[333,179,21],[328,183,17],[325,183,17],[337,179,21],[334,179,21],[330,179,21],[329,179,21],[335,179,21],[326,183,17],[331,179,21],[327,183,17],[332,179,21]],"x":179,"y":325,"w":21,"h":13,"doors":[[182.42,327.4,181.92,326.9,78]],"lines":["TOILET","LAKI-LAKI"],"fs":2.1,"cx":190.0,"cy":331.8,"out":false},{"id":34,"name":"LABORATORIUM","cells":[[117,222,27],[130,236,13],[126,222,27],[122,222,27],[135,236,13],[118,222,27],[123,222,27],[120,222,27],[127,222,27],[129,222,27],[124,222,27],[133,236,13],[125,222,27],[121,222,27],[132,236,13],[119,222,27],[128,222,27],[134,236,13],[131,236,13]],"x":222,"y":117,"w":27,"h":19,"doors":[[229.85,117.6,229.35,117.1,44]],"lines":["LABORATORIUM"],"fs":2.1,"cx":236.8,"cy":125.2,"out":false},{"id":35,"name":"TOILET","cells":[[134,222,14],[135,222,14],[131,222,14],[130,222,14],[133,222,14],[132,222,14]],"x":222,"y":130,"w":14,"h":6,"doors":[[229.85,135.6,229.35,135.1,80]],"lines":["TOILET"],"fs":2.1,"cx":229.0,"cy":133.0,"out":false},{"id":36,"name":"RUANG PASCA SALIN","cells":[[158,222,26],[148,222,26],[146,222,26],[157,222,26],[153,222,26],[155,222,26],[147,222,26],[154,222,26],[156,222,26],[150,222,26],[159,222,26],[151,222,26],[149,222,26],[152,222,26]],"x":222,"y":146,"w":26,"h":14,"doors":[[247.85,155.6,247.35,155.1,73]],"lines":["RUANG PASCA SALIN"],"fs":2.1,"cx":235.0,"cy":153.0,"out":false},{"id":37,"name":"RUANG PERAWATAN LAKI-LAKI DEWASA","cells":[[167,222,26],[163,222,26],[170,222,26],[172,222,26],[166,222,26],[162,222,26],[164,222,26],[171,222,26],[173,222,26],[168,222,26],[165,222,26],[161,222,26],[160,222,26],[169,222,26]],"x":222,"y":160,"w":26,"h":14,"doors":[[247.85,169.0,247.35,168.5,72]],"lines":["RUANG PERAWATAN","LAKI-LAKI DEWASA"],"fs":2.1,"cx":235.0,"cy":167.0,"out":false},{"id":38,"name":"RUANG PERAWATAN ANAK","cells":[[219,222,26],[184,222,26],[197,222,26],[193,222,26],[206,222,26],[202,222,26],[215,222,26],[211,222,26],[176,222,26],[185,222,26],[179,222,26],[181,222,26],[194,222,26],[188,222,26],[190,222,26],[199,222,26],[175,222,26],[203,222,26],[180,222,26],[212,222,26],[189,222,26],[208,222,26],[186,222,26],[217,222,26],[195,222,26],[191,222,26],[204,222,26],[200,222,26],[213,222,26],[196,222,26],[209,222,26],[174,222,26],[205,222,26],[218,222,26],[183,222,26],[214,222,26],[192,222,26],[201,222,26],[198,222,26],[207,222,26],[216,222,26],[177,222,26],[182,222,26],[178,222,26],[187,222,26],[210,222,26]],"x":222,"y":174,"w":26,"h":46,"doors":[[247.85,201.2,247.35,200.7,71]],"lines":["RUANG","PERAWATAN ANAK"],"fs":2.1,"cx":235.0,"cy":197.0,"out":false},{"id":39,"name":"RUANG PERAWATAN PEREMPUAN DEWASA","cells":[[255,222,26],[232,222,26],[228,222,26],[237,222,26],[220,222,26],[250,222,26],[224,222,26],[233,222,26],[229,222,26],[242,222,26],[238,222,26],[251,222,26],[234,222,26],[247,222,26],[243,222,26],[221,222,26],[252,222,26],[230,222,26],[226,222,26],[239,222,26],[235,222,26],[248,222,26],[244,222,26],[222,222,26],[241,222,26],[227,222,26],[223,222,26],[236,222,26],[245,222,26],[254,222,26],[246,222,26],[225,222,26],[253,222,26],[231,222,26],[240,222,26],[249,222,26]],"x":222,"y":220,"w":26,"h":36,"doors":[[248.21,238.4,247.71,237.9,70]],"lines":["RUANG PERAWATAN","PEREMPUAN DEWASA"],"fs":2.1,"cx":235.0,"cy":238.0,"out":false},{"id":40,"name":"TOILET","cells":[[261,222,26],[258,222,26],[257,222,26],[260,222,26],[259,222,26],[256,222,26]],"x":222,"y":256,"w":26,"h":6,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["TOILET"],"fs":2.1,"cx":235.0,"cy":259.0,"out":false,"nodoor":1},{"id":41,"name":"GUDANG FARMASI","cells":[[262,222,26],[264,222,26],[271,222,26],[273,222,26],[267,222,26],[276,222,26],[268,222,26],[277,222,26],[265,222,26],[270,222,26],[269,222,26],[274,222,26],[266,222,26],[275,222,26],[263,222,26],[272,222,26]],"x":222,"y":262,"w":26,"h":16,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["GUDANG","FARMASI"],"fs":2.1,"cx":235.0,"cy":270.0,"out":false,"nodoor":1},{"id":42,"name":"GUDANG VAKSIN","cells":[[288,222,26],[290,222,26],[280,222,26],[282,222,26],[289,222,26],[291,222,26],[285,222,26],[286,222,26],[279,222,26],[284,222,26],[293,222,26],[278,222,26],[287,222,26],[283,222,26],[292,222,26],[281,222,26]],"x":222,"y":278,"w":26,"h":16,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["GUDANG VAKSIN"],"fs":2.1,"cx":235.0,"cy":286.0,"out":false,"nodoor":1},{"id":43,"name":"LAUNDRY","cells":[[301,222,26],[297,222,26],[299,222,26],[306,222,26],[308,222,26],[298,222,26],[294,222,26],[303,222,26],[300,222,26],[305,222,26],[302,222,26],[296,222,26],[307,222,26],[295,222,26],[304,222,26]],"x":222,"y":294,"w":26,"h":15,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["LAUNDRY"],"fs":2.1,"cx":235.0,"cy":301.5,"out":false,"nodoor":1},{"id":44,"name":"PENAMPUNGAN LIMBAH MEDIS","cells":[[332,222,22],[334,222,22],[326,222,22],[325,222,22],[335,222,22],[331,222,22],[330,222,22],[327,222,22],[336,222,22],[328,222,22],[337,222,22],[333,222,22],[329,222,22]],"x":222,"y":325,"w":22,"h":13,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["PENAMPUNGAN","LIMBAH MEDIS"],"fs":2.1,"cx":233.0,"cy":331.5,"out":false,"nodoor":1},{"id":45,"name":"IPAL","cells":[[357,222,34],[341,222,34],[342,222,34],[338,222,34],[351,222,34],[347,222,34],[360,222,34],[343,222,34],[356,222,34],[352,222,34],[339,222,34],[348,222,34],[344,222,34],[340,222,34],[353,222,34],[349,222,34],[358,222,34],[354,222,34],[350,222,34],[359,222,34],[355,222,34],[346,222,34],[345,222,34]],"x":222,"y":338,"w":34,"h":23,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["IPAL"],"fs":2.1,"cx":239.0,"cy":349.5,"out":false,"nodoor":1},{"id":46,"name":"RUANG BERSALIN","cells":[[119,249,17],[128,249,17],[120,249,17],[129,249,17],[125,249,17],[134,249,17],[121,249,17],[117,249,17],[130,249,17],[126,249,17],[135,249,17],[118,249,17],[123,249,17],[127,249,17],[124,249,17],[133,249,17],[122,249,17],[131,249,17],[132,249,17]],"x":249,"y":117,"w":17,"h":19,"doors":[[252.63,141.2,252.13,140.7,21]],"lines":["RUANG","BERSALIN"],"fs":2.1,"cx":257.5,"cy":126.5,"out":false,"nodoor":1},{"id":47,"name":"RUANG PENERIMAAN BUMIL","cells":[[135,266,13],[117,266,13],[132,266,13],[126,266,13],[123,266,13],[119,266,13],[128,266,13],[127,266,13],[124,266,13],[121,266,13],[120,266,13],[133,266,13],[130,266,13],[129,266,13],[125,266,13],[134,266,13],[122,266,13],[118,266,13],[131,266,13]],"x":266,"y":117,"w":13,"h":19,"doors":[[272.0,117.6,271.5,117.1,42]],"lines":["RUANG","PENERIMAAN","BUMIL"],"fs":1.8,"cx":272.5,"cy":126.5,"out":false},{"id":48,"name":"RUANG INFORMASI RAWAT INAP","cells":[[152,272,32],[149,272,32],[151,272,32],[148,272,32],[147,272,32],[153,272,32],[146,272,32],[150,272,32]],"x":272,"y":146,"w":32,"h":8,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["RUANG","INFORMASI RAWAT INAP"],"fs":2.1,"cx":288.0,"cy":150.0,"out":false,"nodoor":1},{"id":49,"name":"","cells":[[133,279,8],[128,279,8],[131,279,8],[134,279,8],[130,279,8],[132,279,8],[129,279,8],[135,279,8]],"x":279,"y":128,"w":8,"h":8,"doors":[[283.02,122.68,282.52,122.18,38]],"lines":[],"fs":1,"cx":283.0,"cy":132.0,"out":false,"nodoor":1},{"id":50,"name":"UGD","cells":[[133,287,31],[129,287,31],[125,287,31],[134,287,31],[121,287,31],[117,287,31],[130,287,31],[126,287,31],[135,287,31],[122,287,31],[118,287,31],[127,287,31],[131,287,31],[119,287,31],[128,287,31],[124,287,31],[120,287,31],[123,287,31],[132,287,31]],"x":287,"y":117,"w":31,"h":19,"doors":[[287.0,122.6,286.5,122.1,43]],"lines":["UGD"],"fs":2.1,"cx":302.5,"cy":126.5,"out":false},{"id":51,"name":"TOILET","cells":[[120,318,16],[119,318,16],[121,318,16],[124,318,16],[117,318,16],[122,318,16],[118,318,16],[123,318,16]],"x":318,"y":117,"w":16,"h":8,"doors":[[327.0,117.0,326.5,116.5,82]],"lines":["TOILET"],"fs":2.1,"cx":326.0,"cy":121.0,"out":false},{"id":52,"name":"RUANG STERILISASI","cells":[[132,318,16],[129,318,16],[128,318,16],[125,318,16],[127,318,16],[134,318,16],[130,318,16],[133,318,16],[126,318,16],[135,318,16],[131,318,16]],"x":318,"y":125,"w":16,"h":11,"doors":[[218.85,93.2,218.35,92.7,0]],"lines":["RUANG","STERILISASI"],"fs":2.02,"cx":326.0,"cy":130.5,"out":false,"nodoor":1},{"id":53,"name":"PARKIR MOBIL","cells":[[88,334,16],[102,334,16],[104,334,16],[101,334,16],[97,334,16],[89,334,16],[93,334,16],[90,334,16],[99,334,16],[105,334,16],[98,334,16],[94,334,16],[91,334,16],[103,334,16],[95,334,16],[92,334,16],[87,334,16],[100,334,16],[96,334,16]],"x":334,"y":87,"w":16,"h":19,"doors":[[333.85,98.0,333.35,97.5,83]],"lines":["PARKIR","MOBIL"],"fs":2.1,"cx":342.0,"cy":96.5,"out":true},{"id":54,"name":"PINTU MASUK","lines":["PINTU MASUK"],"cells":[],"x":197.63,"y":79.0,"w":43.37,"h":13.8,"doors":[[218.85,93.2,218.35,92.7,0]],"fl":1,"fs":2.1,"cx":219.3,"cy":85.9,"out":true},{"id":55,"name":"PINTU KELUAR","lines":["PINTU KELUAR"],"cells":[],"x":38.85,"y":79.4,"w":43.37,"h":13.8,"doors":[[57.63,92.8,57.13,92.3,35]],"fl":1,"fs":2.1,"cx":60.5,"cy":86.3,"out":true}],"nodes":[[218.85,93.2],[219.0,107.98],[207.85,108.0],[207.0,141.32],[136.42,141.5],[136.91,212.7],[137.21,256.18],[82.42,103.4],[82.58,169.0],[82.6,176.6],[82.66,201.8],[82.68,211.0],[82.75,236.6],[82.76,243.4],[82.79,255.89],[82.83,272.2],[82.9,299.2],[82.96,323.0],[82.97,330.0],[82.98,332.0],[82.98,332.89],[252.63,141.2],[252.75,155.61],[252.85,169.01],[253.12,201.21],[253.42,238.4],[230.0,141.26],[110.0,256.04],[140.63,256.2],[111.85,332.86],[126.85,332.85],[148.63,332.83],[158.63,332.82],[173.24,332.8],[57.63,103.4],[57.63,92.8],[57.63,107.6],[282.85,107.87],[283.02,122.68],[229.63,107.96],[272.21,107.9],[326.83,107.81],[272.0,117.6],[287.0,122.6],[229.85,117.6],[110.22,287.89],[132.85,288.0],[126.97,298.13],[133.0,298.4],[173.42,265.4],[173.35,290.8],[173.34,297.6],[173.27,321.2],[173.26,327.0],[173.21,345.7],[195.2,345.8],[195.21,360.4],[75.11,168.7],[74.53,176.3],[75.11,322.89],[74.95,299.1],[74.95,272.1],[74.95,243.3],[75.11,236.5],[75.53,210.89],[74.95,201.7],[178.63,265.4],[178.85,290.8],[178.85,297.6],[178.85,321.2],[248.21,238.4],[247.85,201.2],[247.85,169.0],[247.85,155.6],[82.85,342.0],[111.63,342.2],[148.42,342.4],[158.42,341.8],[182.42,327.4],[70.21,330.2],[229.85,135.6],[326.61,97.82],[327.0,117.0],[333.85,98.0],[170.21,212.6],[170.21,205.6]],"edges":[[0,1],[1,2],[1,39],[2,3],[3,4],[3,26],[4,5],[5,6],[5,84],[6,27],[6,28],[7,8],[7,34],[8,9],[8,57],[9,10],[9,58],[10,11],[10,65],[11,12],[11,64],[12,13],[12,63],[13,14],[13,62],[14,15],[14,27],[15,16],[15,61],[16,17],[16,60],[17,18],[17,59],[18,19],[18,79],[19,20],[20,29],[20,74],[21,22],[21,26],[22,23],[22,73],[23,24],[23,72],[24,25],[24,71],[25,70],[26,80],[27,45],[29,30],[29,75],[30,31],[30,47],[31,32],[31,76],[32,33],[32,77],[33,53],[33,54],[34,35],[34,36],[37,38],[37,40],[37,41],[38,43],[39,40],[39,44],[40,42],[41,81],[41,82],[45,46],[47,48],[49,50],[49,66],[50,51],[50,67],[51,52],[51,68],[52,53],[52,69],[53,78],[54,55],[55,56],[81,83],[84,85]],"WH":[[309,179,21],[309,222,26],[117,222,57],[117,287,47],[146,222,26],[146,258,46],[342,75,99],[325,179,21],[325,222,22],[361,222,34],[136,222,112],[258,54,21],[256,222,26],[339,54,21],[364,79,90],[154,272,32],[311,54,21],[311,106,42],[381,173,33],[250,91,88],[338,179,21],[338,222,34],[174,222,26],[115,92,27],[115,131,31],[108,45,26],[220,222,26],[262,91,15],[262,114,49],[262,179,21],[262,222,26],[118,92,27],[118,131,31],[189,54,21],[347,174,40],[160,222,26],[319,214,44],[206,54,21],[206,151,49],[312,205,43],[240,54,21],[326,91,32],[326,130,33],[149,54,37],[360,173,33],[172,54,21],[172,151,49],[143,45,26],[327,54,21],[294,179,21],[294,222,26],[277,106,42],[125,318,16],[305,133,12],[90,86,86],[80,86,86],[340,179,26],[278,179,21],[278,222,26],[241,163,37],[295,54,21],[87,334,16],[128,279,8],[275,54,21],[223,54,21],[283,133,12],[106,334,16],[130,222,14],[332,70,5],[329,179,4]],"WV":[[258,146,173],[163,206,35],[163,250,76],[222,117,192],[222,325,36],[75,149,193],[304,146,8],[70,327,5],[70,338,1],[200,172,69],[200,262,76],[91,149,101],[91,262,64],[266,117,19],[256,338,23],[54,149,190],[214,319,28],[151,172,34],[248,146,166],[206,360,21],[350,87,19],[148,277,34],[141,250,12],[172,80,10],[45,108,35],[169,342,22],[123,311,15],[114,262,15],[106,262,49],[179,250,75],[179,329,11],[334,87,19],[334,117,19],[272,146,8],[71,108,35],[244,325,13],[130,311,15],[79,342,22],[205,312,28],[294,136,10],[318,117,20],[139,342,22],[287,117,19],[183,325,4],[145,283,22],[249,117,19],[133,283,22],[279,117,19],[154,342,22],[173,360,21],[86,80,10],[149,250,12],[108,342,22],[236,130,6],[119,115,3],[92,115,3],[131,115,3],[174,342,5],[162,115,3],[234,78,1],[335,78,1]],"all":[36.85,75.0,352,383]});
+</script>
+</body></html>
